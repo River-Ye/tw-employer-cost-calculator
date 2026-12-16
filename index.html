@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>小雇主 2027 人事成本批次試算｜最低工資調漲後每月多花多少</title>
+<meta name="description" content="免費批次試算 2027 年最低工資調漲與勞保費率 13% 後，小公司每月與每年人事成本增加多少。貼上員工名單或上傳 CSV，一次算完整間公司，資料只在瀏覽器計算、不上傳。">
+<link rel="canonical" href="https://river-ye.github.io/tw-employer-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小雇主 2027 人事成本批次試算">
+<meta property="og:description" content="最低工資調至 30,900 元、勞保費率調至 13%，你的公司每月多花多少？貼上員工名單一次算完。">
+<meta property="og:url" content="https://river-ye.github.io/tw-employer-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"小雇主 2027 人事成本批次試算","url":"https://river-ye.github.io/tw-employer-cost-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"批次試算台灣小雇主在 2027 年最低工資與勞保費率調整後的人事成本變化。"}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf2f0; --surface:#ffffff; --surface2:#f4f8f6; --ink:#14211d; --muted:#5b6d67;
+  --line:#d5e0da; --teal:#0b5c50; --teal-dark:#06332d; --teal-soft:#e2f0ec;
+  --amber:#9a5a00; --amber-bg:#fff4d6; --amber-line:#e8c96a;
+  --red:#b42318; --red-bg:#fdecea; --green:#067647; --green-bg:#e6f4ea;
+  --shadow:0 10px 30px rgba(6,51,45,.08); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1412;--surface:#15201c;--surface2:#1a2823;--ink:#edf5f1;--muted:#a7bab2;--line:#2a3b35;
+  --teal:#35b79d;--teal-dark:#0a2e29;--teal-soft:#17362f;--amber:#f2c94c;--amber-bg:#33290f;--amber-line:#7a6420;
+  --red:#ff9a8a;--red-bg:#3a1d19;--green:#6fd598;--green-bg:#16301f;--shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox],[type=radio]){min-height:42px}
+button{cursor:pointer}
+.num{font-family:"IBM Plex Mono","Noto Sans TC",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 56px}
+.hero{background:linear-gradient(135deg,var(--teal-dark),#0b5c50 62%,#117a67);color:#fff;border-radius:24px;padding:28px 28px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border:44px solid rgba(255,255,255,.07);border-radius:50%}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,4.4vw,42px);line-height:1.18;font-weight:900;max-width:760px;position:relative;z-index:1}
+.hero p{margin:0;max-width:780px;color:#d8ece6;position:relative;z-index:1}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;min-height:44px}
+.btn:hover{border-color:var(--teal)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.btn.primary{color:#06231e}}
+.btn.light{background:#fff;border-color:#fff;color:#06332d}
+.btn.ghost-light{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.btn.danger{color:var(--red);background:transparent;border-color:transparent;padding:8px 10px}
+.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.alert{margin-top:16px;border:1.5px solid var(--amber-line);background:var(--amber-bg);color:var(--ink);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert strong{color:var(--amber)}
+.alert .mark{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:900}
+@media(prefers-color-scheme:dark){.alert .mark{color:#241b02}}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:18px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:21px;font-weight:900}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+.step{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px;font-weight:900;margin-right:8px;vertical-align:2px}
+@media(prefers-color-scheme:dark){.step{color:#06231e}}
+.grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}
+.field label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.input-wrap{position:relative}
+.input-wrap .suffix{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+input[type=number],input[type=text],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);padding:9px 12px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--teal-soft);border-color:var(--teal)}
+.settings{display:grid;gap:16px}
+.switch-row{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:13px 14px}
+.switch-row b{display:block}
+.switch-row span{font-size:13px;color:var(--muted)}
+.switch{position:relative;flex:0 0 auto;width:54px;height:36px}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch i{position:absolute;inset:0;background:#b9c8c1;border-radius:999px;transition:.18s;pointer-events:none}
+.switch i:after{content:"";position:absolute;width:28px;height:28px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked+i{background:var(--teal)}
+.switch input:checked+i:after{transform:translateX(18px)}
+.switch input:focus-visible+i{outline:3px solid var(--teal-soft)}
+.scenarios{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scenario{border:1.5px solid var(--line);border-radius:15px;padding:14px;cursor:pointer;background:var(--surface);display:block}
+.scenario:has(input:checked){border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.scenario .top{display:flex;gap:9px;align-items:flex-start}
+.scenario input[type=radio]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:0 0 auto}
+.scenario b{font-size:16px}
+.scenario p{margin:5px 0 0 29px;font-size:13.5px;color:var(--muted)}
+.scenario .inline-input{margin:10px 0 0 29px;max-width:210px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.import-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:18px}
+textarea{min-height:118px;resize:vertical;font-size:14px;line-height:1.5}
+.file-box{border:1.5px dashed var(--line);border-radius:15px;padding:16px;background:var(--surface2)}
+.file-box p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+code{background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12.5px}
+.msg{display:none;border-radius:12px;padding:11px 14px;font-size:14px;margin:0 0 14px;white-space:pre-line}
+.msg.show{display:block}
+.msg.ok{background:var(--green-bg);color:var(--ink)}
+.msg.err{background:var(--red-bg);color:var(--ink)}
+.emp-head,.emp-row{display:grid;grid-template-columns:1.15fr 1fr .72fr .82fr .82fr auto;gap:10px;align-items:end}
+.emp-head{font-size:12.5px;font-weight:900;color:var(--muted);padding:0 12px 7px}
+.emp-row{border:1px solid var(--line);background:var(--surface2);border-radius:15px;padding:12px;margin-bottom:10px}
+.emp-row .field label{display:none}
+.emp-row.invalid{border-color:var(--red)}
+.row-error{grid-column:1/-1;color:var(--red);font-size:13px;font-weight:700;display:none}
+.emp-row.invalid .row-error{display:block}
+.empty{border:1.5px dashed var(--line);border-radius:15px;padding:28px;text-align:center;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface2)}
+.kpi.highlight{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.kpi.highlight .k-label,.kpi.highlight .k-sub{color:#bcd9d1}
+.k-label{font-size:13px;font-weight:900;color:var(--muted)}
+.k-value{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.2;margin:3px 0}
+.k-sub{font-size:13px;color:var(--muted)}
+.summary-table,.detail-head{width:100%}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--muted);border-bottom:2px solid var(--line)}
+tbody tr:last-child td{border-bottom:0;font-weight:900}
+.pos{color:var(--red);font-weight:800}.neg{color:var(--green);font-weight:800}
+.detail-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.detail-tools .left{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.detail-tools select{width:auto;min-width:170px}
+.detail-head{display:grid;grid-template-columns:1.25fr 1.35fr 1fr 1fr .95fr 1.05fr;gap:10px;font-size:12.5px;font-weight:900;color:var(--muted);padding:0 14px 8px}
+.detail-head span:not(:first-child){text-align:right}
+.detail-row{border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;background:var(--surface)}
+.detail-main{display:grid;grid-template-columns:1.25fr 1.35fr 1fr 1fr .95fr 1.05fr;gap:10px;align-items:center}
+.detail-main .cell{text-align:right}
+.detail-main .cell small{display:none}
+.code{font-weight:900;font-size:17px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.badge{font-size:11.5px;font-weight:900;border-radius:999px;padding:2px 8px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.badge.warn{background:var(--amber-bg);border-color:var(--amber-line);color:var(--amber)}
+.badge.bad{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.badge.good{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.arrow{color:var(--muted);padding:0 3px}
+details.breakdown{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.breakdown summary{cursor:pointer;font-weight:800;color:var(--teal);min-height:36px;display:flex;align-items:center}
+.breakdown table{font-size:14px}
+.breakdown td,.breakdown th{padding:6px 10px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.info-grid h3,.card h3{margin:0 0 9px;font-size:16.5px}
+ul.tight{margin:0;padding-left:20px}
+ul.tight li{margin:5px 0}
+.formula{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:13px 15px;font-size:14px}
+.formula p{margin:6px 0}
+.sources{font-size:14px}
+.sources td{text-align:left;vertical-align:top}
+.sources th{text-align:left}
+a{color:var(--teal);font-weight:700}
+.note{font-size:13.5px;color:var(--muted)}
+.golden{margin-top:18px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,25,21,.62);display:none;align-items:flex-start;justify-content:center;padding:20px 14px;z-index:50;overflow:auto}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--surface);color:var(--ink);border-radius:20px;max-width:860px;width:100%;padding:24px;box-shadow:var(--shadow);margin:auto 0}
+.modal h2{margin:0 0 6px}
+.modal .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.report-table{font-size:13.5px;table-layout:fixed}
+.report-table th,.report-table td{padding:7px 8px}
+.report-table td{white-space:nowrap}
+.modal h1{font-size:clamp(22px,4vw,30px);line-height:1.25;margin:14px 0 8px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
+@media(max-width:860px){
+  .wrap{padding:12px 10px 48px}
+  .hero{padding:22px 18px;border-radius:20px}
+  section.card{padding:17px 14px;border-radius:16px}
+  .grid2,.import-grid,.info-grid{grid-template-columns:1fr}
+  .scenarios{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:13px}
+  .emp-head{display:none}
+  .emp-row{grid-template-columns:1fr 1fr;align-items:end}
+  .emp-row .field label{display:block}
+  .emp-row .del-cell{grid-column:1/-1;text-align:right}
+  .detail-head{display:none}
+  .detail-main{grid-template-columns:1fr 1fr;gap:12px 14px}
+  .detail-main .who{grid-column:1/-1}
+  .detail-main .cell{text-align:left}
+  .detail-main .cell small{display:block;font-size:11.5px;font-weight:900;color:var(--muted);margin-bottom:1px}
+  th,td{padding:8px 7px;font-size:14px}
+  .sources thead{display:none}
+  .sources tr{display:block;border-bottom:1px solid var(--line);padding:9px 0}
+  .sources td{display:block;border:0;padding:2px 0}
+  .modal{padding:18px 14px}
+  .report-table{font-size:10.5px;letter-spacing:-.03em}
+  .report-table th,.report-table td{padding:6px 2px}
+}
+@media(max-width:430px){.kpis{grid-template-columns:1fr 1fr}.k-value{font-size:21px}}
+@media print{
+  body{background:#fff}
+  .hero-actions,.toolbar,.import-grid,.detail-tools,details.breakdown summary,.no-print{display:none!important}
+  .hero{box-shadow:none;border:1px solid #999;color:#000;background:#fff}
+  .hero p{color:#333}
+  section.card{box-shadow:none;break-inside:avoid}
+  #inputSection,#settingsSection{display:none!important}
+  details.breakdown{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>2027 人事成本，一次算完整間公司</h1>
+    <p>把員工名單貼進來或上傳 CSV，立即比較 2026 與 2027 年的每月、每年總成本：誰必須調薪、員工實領會不會變少、維持實領要補多少，一次看清楚。</p>
+    <div class="hero-actions">
+      <button class="btn light" id="heroSampleBtn" type="button">載入範例資料</button>
+      <a class="btn ghost-light" href="#resultSection">直接看試算結果</a>
+      <span class="pill">資料只在你的瀏覽器計算，不上傳</span>
+      <span class="pill">適用：全職月薪制一般受僱勞工</span>
+    </div>
+  </header>
+
+  <div class="alert" role="note">
+    <span class="mark">!</span>
+    <div><strong>2027 健保暫估，待健保署公告。</strong>2027 年健保分級表、費率與平均眷口數尚未正式公告，本工具暫用 2026 年費率 5.17%、平均眷口數 0.56 人估算，健保投保金額最低級距以 30,900 元處理、其餘級距沿用 2026 年分級表（刪除 30,300 元級）。公告後請以健保署正式金額為準。</div>
+  </div>
+
+  <section class="card" id="settingsSection">
+    <div class="sec-head"><h2><span class="step">1</span>公司設定與調薪情境</h2><p>改了立即重算，不用按送出</p></div>
+    <div class="grid2">
+      <div class="settings">
+        <div class="field">
+          <label for="occRate">職災保險總費率（行業別＋上下班）</label>
+          <div class="input-wrap"><input type="number" id="occRate" value="0.20" min="0" max="5" step="0.01" inputmode="decimal"><span class="suffix">%</span></div>
+          <div class="hint">預設 0.20% 只是範例，請改成公司繳款單上的總費率。職災由雇主全額負擔，投保薪資上限 72,800 元。</div>
+        </div>
+        <div class="field">
+          <label for="pensionRate">雇主勞退提繳率</label>
+          <div class="input-wrap"><input type="number" id="pensionRate" value="6" min="6" max="15" step="0.5" inputmode="decimal"><span class="suffix">%</span></div>
+          <div class="hint">法定最低 6%，可往上調整；低於 6% 會自動以 6% 計算。</div>
+        </div>
+        <div class="switch-row">
+          <div><b>計入積欠工資墊償基金</b><span>雇主負擔，勞保投保薪資 × 0.025%</span></div>
+          <label class="switch"><input type="checkbox" id="includeFund" checked aria-label="計入積欠工資墊償基金"><i></i></label>
+        </div>
+      </div>
+      <div>
+        <div class="scenarios" role="radiogroup" aria-label="調薪情境">
+          <label class="scenario">
+            <span class="top"><input type="radio" name="scenario" value="legal" checked><b>A．法定最低調整</b></span>
+            <p>月薪低於 30,900 元者調至 30,900 元，其餘不調薪。只算「依法至少要多花多少」。</p>
+          </label>
+          <label class="scenario">
+            <span class="top"><input type="radio" name="scenario" value="fixed"><b>B．全員固定金額調薪</b></span>
+            <p>每人加同一金額，且不得低於最低工資。</p>
+            <span class="inline-input input-wrap" style="display:block"><input type="number" id="fixedAmount" value="1000" min="0" step="100" inputmode="numeric" aria-label="每人固定調薪金額"><span class="suffix">元</span></span>
+          </label>
+          <label class="scenario">
+            <span class="top"><input type="radio" name="scenario" value="percent"><b>C．全員百分比調薪</b></span>
+            <p>每人依比例調薪（四捨五入到元），且不得低於最低工資。</p>
+            <span class="inline-input input-wrap" style="display:block"><input type="number" id="percentAmount" value="3" min="0" max="50" step="0.5" inputmode="decimal" aria-label="全員調薪百分比"><span class="suffix">%</span></span>
+          </label>
+          <label class="scenario">
+            <span class="top"><input type="radio" name="scenario" value="maintain"><b>D．維持員工實領</b></span>
+            <p>反推 2027 年薪資，使員工實領不低於 2026 年；同時不得低於最低工資。適合不想讓員工「沒調薪還被多扣」。</p>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="inputSection">
+    <div class="sec-head"><h2><span class="step">2</span>員工名單</h2><p>建議用員工代號，不要輸入身分證字號；最多 500 人</p></div>
+    <div class="toolbar">
+      <button class="btn primary" id="sampleBtn" type="button">載入範例資料</button>
+      <button class="btn" id="addBtn" type="button">＋ 新增員工</button>
+      <button class="btn" id="templateBtn" type="button">下載 CSV 範本</button>
+      <button class="btn" id="clearBtn" type="button">清空名單</button>
+    </div>
+    <p class="msg" id="importMsg" role="status" aria-live="polite"></p>
+    <div class="import-grid">
+      <div class="field">
+        <label for="pasteText">貼上 Excel／Google Sheets 表格，或 CSV 文字</label>
+        <textarea id="pasteText" placeholder="員工代號	2026年月薪	健保眷屬人數	勞退自提率	參加就業保險&#10;A001	29500	0	0	是&#10;A002	40000	1	6	是"></textarea>
+        <div class="hint">欄位順序：代號、2026 年月薪、健保眷屬（0–3）、勞退自提率（0–6，填 6 代表 6%）、參加就保（是／否）。有標題列也可以，系統會自動辨識。</div>
+        <div class="toolbar" style="margin-top:10px;margin-bottom:0">
+          <button class="btn primary small" id="pasteReplaceBtn" type="button">匯入並取代目前名單</button>
+          <button class="btn small" id="pasteAppendBtn" type="button">加入目前名單</button>
+        </div>
+      </div>
+      <div class="file-box">
+        <b>上傳 CSV 檔案</b>
+        <p>檔案只在瀏覽器讀取，不會上傳到任何伺服器。上傳後會取代目前名單。</p>
+        <label class="btn" for="fileInput" style="cursor:pointer">選擇 CSV 檔案</label>
+        <input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
+        <p style="margin-top:12px">範本格式：<br><code>員工代號,2026年月薪,健保眷屬人數,勞退自提率,參加就業保險</code></p>
+      </div>
+    </div>
+    <div class="emp-head" aria-hidden="true"><span>員工代號</span><span>2026 年月薪（元）</span><span>健保眷屬</span><span>勞退自提率 %</span><span>參加就保</span><span></span></div>
+    <div id="employeeList"></div>
+  </section>
+
+  <section class="card" id="resultSection">
+    <div class="sec-head"><h2><span class="step">3</span>結果總覽</h2><p id="scenarioLabel"></p></div>
+    <div class="kpis" id="kpis"></div>
+    <div style="overflow-x:auto;margin-top:16px">
+      <table aria-label="年度成本總覽">
+        <thead><tr><th>項目（每月）</th><th>2026 年</th><th>2027 年</th><th>差額</th></tr></thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin:12px 0 0">員工實領（本工具定義）＝月薪 − 勞保普通事故自付 − 就保自付 − 健保自付（含眷屬）− 勞退自提，<b>不含薪資所得扣繳稅額</b>。每年增加金額以每月差額 × 12 估算，未計年終獎金與加班費。</p>
+  </section>
+
+  <section class="card" id="detailSection">
+    <div class="sec-head"><h2><span class="step">4</span>員工明細與匯出</h2><p>點「看計算明細」可展開每位員工的投保級距與各項負擔</p></div>
+    <div class="detail-tools">
+      <div class="left">
+        <label for="filterSelect" style="font-weight:800;font-size:14px">篩選</label>
+        <select id="filterSelect">
+          <option value="all">全部員工</option>
+          <option value="warn">只看有警示</option>
+          <option value="must">只看必須調薪</option>
+          <option value="netdown">只看實領下降</option>
+        </select>
+        <span class="note" id="detailCount"></span>
+      </div>
+      <div class="left">
+        <button class="btn primary" id="exportCsvBtn" type="button">匯出 CSV 報表</button>
+        <button class="btn" id="printBtn" type="button">列印／PDF 報表</button>
+      </div>
+    </div>
+    <div class="detail-head" aria-hidden="true"><span>員工</span><span>月薪 2026 → 2027</span><span>2026 總成本</span><span>2027 總成本</span><span>每月增加</span><span>員工實領變化</span></div>
+    <div id="detailList"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-head"><h2>計算方式、參數來源與適用範圍</h2><p>參數查核日期：2026-12-16</p></div>
+    <div class="info-grid">
+      <div>
+        <h3>怎麼算</h3>
+        <div class="formula">
+          <p><b>先對級距，再乘費率。</b>保費不是用實際月薪直接乘，而是先依各制度分級表找到投保薪資／投保金額／月提繳工資，再計算。</p>
+          <p>勞保普通事故：員工 <span class="num">round(投保薪資 × 費率 × 20%)</span>、雇主 <span class="num">round(投保薪資 × 費率 × 70%)</span>；就保同理以 1% 分別計算，<b>普通事故與就保各自四捨五入到元再加總</b>。</p>
+          <p>健保員工：<span class="num">round(投保金額 × 5.17% × 30%) × (1＋眷屬人數)</span>，眷屬最多計 3 口；雇主：<span class="num">round(投保金額 × 5.17% × 60% × 1.56)</span>。</p>
+          <p>職災：<span class="num">round(職災投保薪資 × 公司總費率)</span>，雇主全額；勞退：<span class="num">round(月提繳工資 × 提繳率)</span>；墊償基金：<span class="num">round(勞保投保薪資 × 0.025%)</span>。</p>
+          <p>總人事成本 ＝ 月薪 ＋ 雇主額外負擔（勞保＋就保＋職災＋健保＋勞退雇主提繳＋墊償基金）。</p>
+        </div>
+        <h3 style="margin-top:18px">年度參數</h3>
+        <ul class="tight">
+          <li><b>2026 年：</b>最低工資月薪 29,500 元；勞保普通事故 11.5%＋就保 1%（合計 12.5%）；勞保全職級距 29,500、30,300、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。</li>
+          <li><b>2027 年：</b>最低工資月薪 30,900 元（時薪 205 元）；勞保普通事故 12%＋就保 1%（合計 13%）；勞保全職級距 30,900、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。</li>
+          <li>職災投保薪資上限 72,800 元；健保投保金額上限 313,000 元（2026 年 58 級完整分級表）；勞退月提繳工資上限 150,000 元（62 級，2027 年第 26 級上限由 30,300 元改為 30,900 元）。</li>
+          <li><b>2027 健保暫估，待健保署公告</b>：暫用費率 5.17%、平均眷口數 0.56 人，最低投保金額以 30,900 元處理。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>不適用與未計入</h3>
+        <ul class="tight">
+          <li>本工具只算<b>全職月薪制一般受僱勞工</b>。部分工時／時薪員工、公務員、教師、軍人、職業工會會員、自營作業者、雇主本人不適用。</li>
+          <li>外籍移工、65 歲以上、育嬰留停、職災給付、庇護性就業等特殊身分，第一版未完整處理，請勿直接套用。</li>
+          <li>未計入：薪資所得扣繳、二代健保補充保費、年終獎金、加班費、資遣費、舊制退休金與其他福利成本。</li>
+          <li>投保級距原則上以月薪資總額對照；若公司申報級距與實際薪資不同，結果會與繳款單有差異。</li>
+        </ul>
+        <h3 style="margin-top:18px">隱私</h3>
+        <p style="margin:0">所有員工資料只在你的瀏覽器記憶體中計算，不上傳、不儲存；重新整理頁面後即清除。匯出的 CSV 與報表由瀏覽器直接產生。</p>
+        <h3 style="margin-top:18px">免責聲明</h3>
+        <p style="margin:0">本工具為試算原型，不提供法律或會計意見，也不能取代正式薪資發放、扣繳申報與加退保申報。實際金額以勞動部、勞保局與健保署公告及繳款單為準；重大調薪決策前，建議再向記帳士或勞務顧問確認。</p>
+      </div>
+    </div>
+
+    <div class="golden">
+      <h3>黃金案例核對（範例 A001、A002）</h3>
+      <p class="note" style="margin-top:0">在預設設定（職災 0.20%、雇主勞退 6%、墊償基金計入）、員工自提 0%、眷屬 0 人、參加就保，且選「A．法定最低調整」時，範例前兩位員工應算出下表金額，可直接對照上方明細。</p>
+      <div style="overflow-x:auto">
+      <table aria-label="黃金測試案例">
+        <thead><tr><th>案例</th><th>2026 總成本</th><th>2026 實領</th><th>2027 總成本</th><th>2027 實領</th></tr></thead>
+        <tbody>
+          <tr><td>A001：月薪 29,500 → 依法調至 30,900</td><td class="num">35,346</td><td class="num">28,304</td><td class="num">37,131</td><td class="num">29,617</td></tr>
+          <tr><td>A002：月薪 40,000 → 不調薪</td><td class="num">47,945</td><td class="num">38,376</td><td class="num">48,085</td><td class="num">38,336</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">A002 沒調薪、實領卻少 40 元，是因為 2027 年勞保費率上升；切換到「D．維持員工實領」即可看到要補多少薪資才能維持實領。</p>
+    </div>
+
+    <h3 style="margin-top:22px">參數來源</h3>
+    <div style="overflow-x:auto">
+    <table class="sources" aria-label="參數來源">
+      <thead><tr><th>參數</th><th>來源機關與文件</th><th>狀態</th></tr></thead>
+      <tbody>
+        <tr><td>最低工資 29,500 → 30,900 元</td><td>勞動部〈<a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016" target="_blank" rel="noopener">歷年最低工資／基本工資調整</a>〉（2026-10-16 發布，2027-01-01 實施）</td><td>正式</td></tr>
+        <tr><td>勞保、職災分級表與費率 13%</td><td>勞動部勞工保險局〈<a href="https://www.bli.gov.tw/0110350.html" target="_blank" rel="noopener">因應投保薪資（月提繳）分級表修正，勞保局主動辦理逕調作業</a>〉、〈<a href="https://www.bli.gov.tw/Files/26684" target="_blank" rel="noopener">勞工保險投保薪資分級表（116 年 1 月 1 日起適用）</a>〉、〈<a href="https://www.bli.gov.tw/Files/26671" target="_blank" rel="noopener">普通事故＋就保分擔金額表</a>〉</td><td>正式</td></tr>
+        <tr><td>勞退月提繳分級表（62 級）</td><td>勞動部勞工保險局公告：2027 年第 26 級上限由 30,300 元修正為 30,900 元，其餘級距不變（見上方勞保局公告）</td><td>正式</td></tr>
+        <tr><td>健保分級表（2026 年 58 級）與負擔金額</td><td>衛生福利部中央健康保險署〈<a href="https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html" target="_blank" rel="noopener">投保金額分級表（115.01.01 生效）</a>〉、〈<a href="https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html" target="_blank" rel="noopener">保險費負擔金額表（三）</a>〉</td><td>2026 正式；<b>2027 暫估</b></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  
+  <section class="card" id="articlesSection">
+    <div class="sec-head"><h2>相關說明文章</h2><p>先看懂規則，再用上面的工具算你的公司</p></div>
+    <ul style="line-height:2;margin:0;padding-left:20px">
+      <li><a href="articles/2027-minimum-wage-employer-cost.html">2027 最低工資調漲，雇主每月多付多少？</a></li>
+      <li><a href="articles/salary-29500-to-30900-total-cost.html">請一位最低工資員工，雇主總成本是多少？</a></li>
+      <li><a href="articles/labor-insurance-13-percent-take-home.html">2027 勞保費率 13%，員工實領會少多少？</a></li>
+      <li><a href="articles/small-business-raise-3-percent-cost.html">小公司全員調薪 3%，人事成本增加多少？</a></li>
+    </ul>
+    <div class="ad-slot" data-ad-slot="" style="margin-top:20px;text-align:center"></div>
+    <p class="note" style="margin-top:16px"><a href="about.html">關於本站</a>｜<a href="privacy.html">隱私權政策</a></p>
+  </section>
+<footer>小雇主 2027 人事成本批次試算（原型）・2027 健保暫估，待健保署公告・實際金額以官方公告與繳款單為準</footer>
+</div>
+
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <h2 id="reportTitle">列印／PDF 報表</h2>
+    <p class="note" id="reportMeta"></p>
+    <div id="reportContent"></div>
+    <p class="note">下載列印版後，用瀏覽器開啟該檔案，再以瀏覽器的「列印 → 儲存為 PDF」即可。也可以直接列印本頁，列印版面會自動只保留總覽與明細。</p>
+    <div class="actions">
+      <button class="btn primary" id="downloadReportBtn" type="button">下載列印版報表（HTML）</button>
+      <button class="btn" id="closeReportBtn" type="button">關閉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ===== 年度參數（版本化，健保 2027 為暫估） ===== */
+var HEALTH_2026=[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000,156400,162800,169200,175600,182000,189500,197000,204500,212000,219500,228200,236900,245600,254300,263000,273000,283000,293000,303000,313000];
+var PENSION_2026=[1500,3000,4500,6000,7500,8700,9900,11100,12540,13500,15840,16500,17280,17880,19047,20008,21009,22000,23100,24000,25250,26400,27600,28590,29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800,76500,80200,83900,87600,92100,96600,101100,105600,110100,115500,120900,126300,131700,137100,142500,147900,150000];
+function replaceGrade(list,from,to){return list.map(function(v){return v===from?to:v;});}
+var PARAMS={
+  2026:{minWage:29500,laborRate:0.115,empRate:0.01,
+    labor:[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],
+    occ:[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800],
+    health:HEALTH_2026,healthRate:0.0517,avgDependents:0.56,
+    pension:PENSION_2026},
+  2027:{minWage:30900,laborRate:0.12,empRate:0.01,
+    labor:[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800],
+    occ:[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800],
+    /* 2027 健保暫估：最低級距 30,900，其餘沿用 2026 分級表並刪除 30,300 級 */
+    health:[30900].concat(HEALTH_2026.slice(2)),healthRate:0.0517,avgDependents:0.56,
+    /* 2027 勞退：第 26 級上限 30,300 改為 30,900，其餘不變 */
+    pension:replaceGrade(PENSION_2026,30300,30900)}
+};
+var FUND_RATE=0.00025, MAX_EMP=500;
+var SAMPLE=[
+  {code:"A001",salary:29500,dependents:0,selfRate:0,employment:true},
+  {code:"A002",salary:40000,dependents:0,selfRate:0,employment:true},
+  {code:"A003",salary:65000,dependents:1,selfRate:6,employment:true},
+  {code:"A004",salary:31800,dependents:2,selfRate:3,employment:true},
+  {code:"A005",salary:45800,dependents:0,selfRate:0,employment:false},
+  {code:"A006",salary:85000,dependents:3,selfRate:6,employment:true}
+];
+var nextId=1;
+var employees=[];
+var lastResults=[];
+
+function $(id){return document.getElementById(id);}
+function fmt(n){return Math.round(n).toLocaleString("zh-TW");}
+function fmtSigned(n){var v=Math.round(n);return (v>0?"+":v<0?"−":"")+fmt(Math.abs(v));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function gradeOf(list,salary){for(var i=0;i<list.length;i++){if(salary<=list[i])return list[i];}return list[list.length-1];}
+function settings(){
+  var occ=parseFloat($("occRate").value); if(!isFinite(occ)||occ<0)occ=0; if(occ>5)occ=5;
+  var pen=parseFloat($("pensionRate").value); if(!isFinite(pen))pen=6; pen=Math.max(6,Math.min(15,pen));
+  return {occRate:occ/100,occPct:occ,pensionRate:pen/100,pensionPct:pen,includeFund:$("includeFund").checked};
+}
+function scenario(){
+  var el=document.querySelector('input[name="scenario"]:checked');
+  var type=el?el.value:"legal";
+  var fixed=parseFloat($("fixedAmount").value); if(!isFinite(fixed)||fixed<0)fixed=0;
+  var pct=parseFloat($("percentAmount").value); if(!isFinite(pct)||pct<0)pct=0;
+  var names={legal:"A．法定最低調整",fixed:"B．全員固定金額調薪（每人 +"+fmt(fixed)+" 元）",percent:"C．全員百分比調薪（+"+pct+"%）",maintain:"D．維持員工實領反推"};
+  return {type:type,fixed:fixed,pct:pct,name:names[type]};
+}
+function calc(year,salary,emp,st){
+  var p=PARAMS[year];
+  var laborBase=gradeOf(p.labor,salary), occBase=gradeOf(p.occ,salary),
+      healthBase=gradeOf(p.health,salary), pensionBase=gradeOf(p.pension,salary);
+  var dep=Math.max(0,Math.min(3,Math.round(emp.dependents||0)));
+  var selfRate=Math.max(0,Math.min(6,emp.selfRate||0))/100;
+  var eLabor=Math.round(laborBase*p.laborRate*0.20);
+  var eEmp=emp.employment?Math.round(laborBase*p.empRate*0.20):0;
+  var eHealth=Math.round(healthBase*p.healthRate*0.30)*(1+dep);
+  var ePension=Math.round(pensionBase*selfRate);
+  var rLabor=Math.round(laborBase*p.laborRate*0.70);
+  var rEmp=emp.employment?Math.round(laborBase*p.empRate*0.70):0;
+  var rOcc=Math.round(occBase*st.occRate);
+  var rHealth=Math.round(healthBase*p.healthRate*0.60*(1+p.avgDependents));
+  var rPension=Math.round(pensionBase*st.pensionRate);
+  var rFund=st.includeFund?Math.round(laborBase*FUND_RATE):0;
+  var extra=rLabor+rEmp+rOcc+rHealth+rPension+rFund;
+  return {salary:salary,laborBase:laborBase,occBase:occBase,healthBase:healthBase,pensionBase:pensionBase,
+    eLabor:eLabor,eEmp:eEmp,eHealth:eHealth,ePension:ePension,
+    rLabor:rLabor,rEmp:rEmp,rOcc:rOcc,rHealth:rHealth,rPension:rPension,rFund:rFund,
+    extra:extra,total:salary+extra,net:salary-eLabor-eEmp-eHealth-ePension};
+}
+function salary2027(emp,net2026,st,sc){
+  var min=PARAMS[2027].minWage, s=emp.salary;
+  if(sc.type==="fixed")return Math.max(min,Math.round(s+sc.fixed));
+  if(sc.type==="percent")return Math.max(min,Math.round(s*(1+sc.pct/100)));
+  var start=Math.max(min,s);
+  if(sc.type!=="maintain")return start;
+  for(var cand=start;cand<=start+30000;cand++){
+    if(calc(2027,cand,emp,st).net>=net2026)return cand;
+  }
+  return start+30000;
+}
+function computeAll(){
+  var st=settings(), sc=scenario(), rows=[];
+  employees.forEach(function(emp){
+    var valid=isFinite(emp.salary)&&emp.salary>0;
+    if(!valid){rows.push({emp:emp,valid:false});return;}
+    var c26=calc(2026,emp.salary,emp,st);
+    var s27=salary2027(emp,c26.net,st,sc);
+    var c27=calc(2027,s27,emp,st);
+    var must=emp.salary<PARAMS[2027].minWage;
+    var netDown=c27.net<c26.net;
+    var gradeJump=(c27.laborBase!==c26.laborBase)||(c27.healthBase!==c26.healthBase)||(c27.pensionBase!==c26.pensionBase);
+    rows.push({emp:emp,valid:true,c26:c26,c27:c27,must:must,netDown:netDown,gradeJump:gradeJump,
+      warn:must||netDown||gradeJump});
+  });
+  return {st:st,sc:sc,rows:rows};
+}
+
+/* ===== 員工名單編輯 ===== */
+function newEmp(data){
+  data=data||{};
+  return {id:nextId++,code:data.code||"",salary:(data.salary==null?30900:data.salary),
+    dependents:(data.dependents==null?0:data.dependents),
+    selfRate:(data.selfRate==null?0:data.selfRate),
+    employment:(data.employment==null?true:!!data.employment)};
+}
+function renderEditor(){
+  var box=$("employeeList");
+  if(!employees.length){
+    box.innerHTML='<div class="empty">目前沒有員工資料。按「載入範例資料」立即看結果，或新增員工、貼上表格、上傳 CSV。</div>';
+    return;
+  }
+  box.innerHTML=employees.map(function(emp,i){
+    var invalid=!(isFinite(emp.salary)&&emp.salary>0);
+    var depOpts=[0,1,2,3].map(function(d){
+      return '<option value="'+d+'"'+(Math.round(emp.dependents)===d?" selected":"")+'>'+d+' 人</option>';
+    }).join("");
+    return '<div class="emp-row'+(invalid?" invalid":"")+'" data-id="'+emp.id+'">'
+      +'<div class="field"><label>員工代號</label><input type="text" data-f="code" value="'+esc(emp.code)+'" placeholder="例如 A00'+(i+1)+'" aria-label="員工代號"></div>'
+      +'<div class="field"><label>2026 年月薪（元）</label><input type="number" data-f="salary" value="'+(isFinite(emp.salary)?emp.salary:"")+'" min="1" step="100" inputmode="numeric" aria-label="2026 年月薪"></div>'
+      +'<div class="field"><label>健保眷屬</label><select data-f="dependents" aria-label="健保眷屬人數">'+depOpts+'</select></div>'
+      +'<div class="field"><label>勞退自提率 %</label><input type="number" data-f="selfRate" value="'+emp.selfRate+'" min="0" max="6" step="0.5" inputmode="decimal" aria-label="勞退自提率"></div>'
+      +'<div class="field"><label>參加就保</label><select data-f="employment" aria-label="是否參加就業保險"><option value="yes"'+(emp.employment?" selected":"")+'>是</option><option value="no"'+(!emp.employment?" selected":"")+'>否</option></select></div>'
+      +'<div class="del-cell"><button class="btn danger" type="button" data-del="'+emp.id+'" aria-label="刪除這位員工">刪除</button></div>'
+      +'<div class="row-error">月薪必須大於 0，這一列暫時不列入試算。</div>'
+      +'</div>';
+  }).join("");
+  box.querySelectorAll(".emp-row").forEach(function(row){
+    var id=+row.getAttribute("data-id");
+    var emp=employees.filter(function(e){return e.id===id;})[0];
+    row.querySelectorAll("[data-f]").forEach(function(input){
+      input.addEventListener("input",function(){
+        var f=input.getAttribute("data-f");
+        if(f==="code")emp.code=input.value;
+        else if(f==="salary")emp.salary=parseFloat(String(input.value).replace(/,/g,""));
+        else if(f==="dependents")emp.dependents=+input.value;
+        else if(f==="selfRate"){var v=parseFloat(input.value);emp.selfRate=isFinite(v)?Math.max(0,Math.min(6,v)):0;}
+        else if(f==="employment")emp.employment=input.value==="yes";
+        row.classList.toggle("invalid",!(isFinite(emp.salary)&&emp.salary>0));
+        renderResults();
+      });
+      input.addEventListener("change",function(){renderResults();});
+    });
+    var del=row.querySelector("[data-del]");
+    del.addEventListener("click",function(){
+      employees=employees.filter(function(e){return e.id!==id;});
+      renderEditor();renderResults();
+      showMsg("已刪除一位員工，目前共 "+employees.length+" 人。","ok");
+    });
+  });
+}
+function showMsg(text,kind){
+  var m=$("importMsg");m.textContent=text;m.className="msg show "+(kind||"ok");
+}
+function loadSample(){
+  employees=SAMPLE.map(function(d){return newEmp(d);});
+  renderEditor();renderResults();
+  showMsg("已載入範例資料（6 人）。A001、A002 是黃金核對案例，在預設設定與「A．法定最低調整」下可對照頁面下方的核對表。","ok");
+}
+
+/* ===== 結果渲染 ===== */
+function sum(rows,key,year){
+  return rows.reduce(function(a,r){return a+(r.valid?r[year][key]:0);},0);
+}
+function renderResults(){
+  var out=computeAll(), rows=out.rows;
+  lastResults=out;
+  var valid=rows.filter(function(r){return r.valid;});
+  var must=valid.filter(function(r){return r.must;}).length;
+  var total26=sum(rows,"total","c26"), total27=sum(rows,"total","c27");
+  var diff=total27-total26;
+  var pct=total26?diff/total26*100:0;
+  $("scenarioLabel").textContent="目前情境："+out.sc.name+"｜職災 "+out.st.occPct.toFixed(2)+"%、雇主勞退 "+out.st.pensionPct+"%"+(out.st.includeFund?"、含墊償基金":"、不含墊償基金");
+  var kpis=[
+    {label:"員工人數",value:valid.length+" 人",sub:rows.length>valid.length?("另有 "+(rows.length-valid.length)+" 列月薪有誤，未列入"):"已列入試算"},
+    {label:"必須調薪人數",value:must+" 人",sub:"2026 月薪低於 30,900 元"},
+    {label:"2026 每月總成本",value:fmt(total26),sub:"月薪＋雇主額外負擔"},
+    {label:"2027 每月總成本",value:fmt(total27),sub:"含健保暫估金額"},
+    {label:"每月增加",value:fmtSigned(diff),sub:(diff>=0?"增加 ":"減少 ")+Math.abs(pct).toFixed(2)+"%",hl:true},
+    {label:"每年增加（×12）",value:fmtSigned(diff*12),sub:"未計年終獎金與加班費",hl:true}
+  ];
+  $("kpis").innerHTML=kpis.map(function(k){
+    return '<div class="kpi'+(k.hl?" highlight":"")+'"><div class="k-label">'+k.label+'</div><div class="k-value num">'+k.value+'</div><div class="k-sub">'+k.sub+'</div></div>';
+  }).join("");
+  var items=[
+    ["月薪總額","salary"],["雇主額外負擔","extra"],["總人事成本","total"],["員工實領總額","net"]
+  ];
+  $("summaryBody").innerHTML=items.map(function(it){
+    var a=sum(rows,it[1],"c26"),b=sum(rows,it[1],"c27"),d=b-a;
+    var cls=it[1]==="net"?(d<0?"neg":d>0?"pos":""):(d>0?"pos":d<0?"neg":"");
+    if(it[1]==="net")cls=d<0?"pos":d>0?"neg":"";
+    return "<tr><td>"+it[0]+"</td><td class='num'>"+fmt(a)+"</td><td class='num'>"+fmt(b)+"</td><td class='num "+cls+"'>"+fmtSigned(d)+"</td></tr>";
+  }).join("");
+  renderDetail(rows);
+}
+function badges(r){
+  var b=[];
+  if(r.must)b.push('<span class="badge warn">低於 2027 最低工資，必須調薪</span>');
+  if(r.netDown)b.push('<span class="badge bad">實領下降 '+fmt(r.c26.net-r.c27.net)+' 元</span>');
+  if(r.gradeJump)b.push('<span class="badge">投保級距跳級</span>');
+  if(!r.warn)b.push('<span class="badge good">無警示</span>');
+  return b.join("");
+}
+function breakdown(r){
+  var rows=[
+    ["月薪","salary"],["勞保投保薪資","laborBase"],["職災投保薪資","occBase"],
+    ["健保投保金額","healthBase"],["勞退月提繳工資","pensionBase"]
+  ];
+  var html="<table><thead><tr><th>項目</th><th>2026</th><th>2027</th></tr></thead><tbody>";
+  rows.forEach(function(it){html+="<tr><td>"+it[0]+"</td><td class='num'>"+fmt(r.c26[it[1]])+"</td><td class='num'>"+fmt(r.c27[it[1]])+"</td></tr>";});
+  html+="<tr><td>員工勞保＋就保自付</td><td class='num'>"+fmt(r.c26.eLabor+r.c26.eEmp)+"</td><td class='num'>"+fmt(r.c27.eLabor+r.c27.eEmp)+"</td></tr>";
+  html+="<tr><td>員工健保自付（含眷屬）</td><td class='num'>"+fmt(r.c26.eHealth)+"</td><td class='num'>"+fmt(r.c27.eHealth)+"</td></tr>";
+  html+="<tr><td>勞退自提</td><td class='num'>"+fmt(r.c26.ePension)+"</td><td class='num'>"+fmt(r.c27.ePension)+"</td></tr>";
+  html+="<tr><td><b>員工實領</b></td><td class='num'><b>"+fmt(r.c26.net)+"</b></td><td class='num'><b>"+fmt(r.c27.net)+"</b></td></tr>";
+  html+="<tr><td>雇主勞保＋就保</td><td class='num'>"+fmt(r.c26.rLabor+r.c26.rEmp)+"</td><td class='num'>"+fmt(r.c27.rLabor+r.c27.rEmp)+"</td></tr>";
+  html+="<tr><td>雇主職災</td><td class='num'>"+fmt(r.c26.rOcc)+"</td><td class='num'>"+fmt(r.c27.rOcc)+"</td></tr>";
+  html+="<tr><td>雇主健保</td><td class='num'>"+fmt(r.c26.rHealth)+"</td><td class='num'>"+fmt(r.c27.rHealth)+"</td></tr>";
+  html+="<tr><td>雇主勞退提繳</td><td class='num'>"+fmt(r.c26.rPension)+"</td><td class='num'>"+fmt(r.c27.rPension)+"</td></tr>";
+  html+="<tr><td>墊償基金</td><td class='num'>"+fmt(r.c26.rFund)+"</td><td class='num'>"+fmt(r.c27.rFund)+"</td></tr>";
+  html+="<tr><td>雇主額外負擔</td><td class='num'>"+fmt(r.c26.extra)+"</td><td class='num'>"+fmt(r.c27.extra)+"</td></tr>";
+  html+="<tr><td><b>總人事成本</b></td><td class='num'><b>"+fmt(r.c26.total)+"</b></td><td class='num'><b>"+fmt(r.c27.total)+"</b></td></tr>";
+  return html+"</tbody></table>";
+}
+function renderDetail(rows){
+  var filter=$("filterSelect").value;
+  var shown=rows.filter(function(r){
+    if(!r.valid)return filter==="all";
+    if(filter==="warn")return r.warn;
+    if(filter==="must")return r.must;
+    if(filter==="netdown")return r.netDown;
+    return true;
+  });
+  $("detailCount").textContent="顯示 "+shown.length+" / "+rows.length+" 人";
+  if(!rows.length){$("detailList").innerHTML='<div class="empty">尚無資料，先載入範例或輸入員工名單。</div>';return;}
+  if(!shown.length){$("detailList").innerHTML='<div class="empty">這個篩選下沒有員工。</div>';return;}
+  $("detailList").innerHTML=shown.map(function(r){
+    if(!r.valid){
+      return '<div class="detail-row"><div class="code">'+esc(r.emp.code||"（未填代號）")+'</div><div class="badges"><span class="badge bad">月薪有誤，未列入試算</span></div></div>';
+    }
+    var netDiff=r.c27.net-r.c26.net, costDiff=r.c27.total-r.c26.total;
+    return '<div class="detail-row"><div class="detail-main">'
+      +'<div class="who"><div class="code">'+esc(r.emp.code||"（未填代號）")+'</div><div class="badges">'+badges(r)+'</div></div>'
+      +'<div class="cell"><small>月薪 2026 → 2027</small><span class="num">'+fmt(r.c26.salary)+'<span class="arrow">→</span><b>'+fmt(r.c27.salary)+'</b></span></div>'
+      +'<div class="cell"><small>2026 總成本</small><span class="num">'+fmt(r.c26.total)+'</span></div>'
+      +'<div class="cell"><small>2027 總成本</small><span class="num"><b>'+fmt(r.c27.total)+'</b></span></div>'
+      +'<div class="cell"><small>每月增加</small><span class="num '+(costDiff>0?"pos":costDiff<0?"neg":"")+'">'+fmtSigned(costDiff)+'</span></div>'
+      +'<div class="cell"><small>員工實領變化</small><span class="num">'+fmt(r.c26.net)+'<span class="arrow">→</span>'+fmt(r.c27.net)+'（<span class="'+(netDiff<0?"pos":netDiff>0?"neg":"")+'">'+fmtSigned(netDiff)+'</span>）</span></div>'
+      +'</div><details class="breakdown"><summary>看計算明細（投保級距與各項負擔）</summary>'+breakdown(r)+'</details></div>';
+  }).join("");
+}
+
+/* ===== 匯入：貼上表格 / CSV ===== */
+function parseCSV(text){
+  var rows=[],row=[],cell="",inQ=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else inQ=false;}
+      else cell+=c;
+    }else if(c==='"')inQ=true;
+    else if(c===","){row.push(cell);cell="";}
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&text[i+1]==="\n")i++;
+      row.push(cell);cell="";rows.push(row);row=[];
+    }else cell+=c;
+  }
+  row.push(cell);rows.push(row);
+  return rows;
+}
+function parseDelimited(text){
+  var clean=text.replace(/^\uFEFF/,"");
+  var firstLine=(clean.split(/\r?\n/).filter(function(l){return l.trim();})[0]||"");
+  if(firstLine.indexOf("\t")>=0){
+    return clean.split(/\r?\n/).map(function(l){return l.split("\t");});
+  }
+  return parseCSV(clean);
+}
+function cleanNum(v){
+  if(v==null)return NaN;
+  var s=String(v).trim().replace(/[$,，\s]/g,"").replace(/元$/,"").replace(/%$/,"");
+  if(s==="")return NaN;
+  return parseFloat(s);
+}
+function parseEmployment(v){
+  if(v==null||String(v).trim()==="")return true;
+  var s=String(v).trim().toLowerCase();
+  if(["否","無","不參加","false","0","n","no"].indexOf(s)>=0)return false;
+  return true;
+}
+function importText(text,mode,sourceLabel){
+  if(!text||!text.trim()){showMsg("沒有可匯入的內容，請先貼上表格或選擇 CSV 檔案。","err");return;}
+  var raw=parseDelimited(text).filter(function(r){return r.some(function(c){return String(c).trim()!=="";});});
+  if(!raw.length){showMsg("讀不到任何資料列。","err");return;}
+  var col={code:0,salary:1,dependents:2,selfRate:3,employment:4}, start=0;
+  var head=raw[0].map(function(c){return String(c).trim();});
+  var isHeader=head.some(function(c){return /月薪|薪資|代號|姓名|眷屬|自提|就保|salary|code/i.test(c);});
+  if(isHeader){
+    start=1;
+    head.forEach(function(c,i){
+      if(/代號|姓名|code|name/i.test(c))col.code=i;
+      else if(/月薪|薪資|salary/i.test(c))col.salary=i;
+      else if(/眷屬|dependent/i.test(c))col.dependents=i;
+      else if(/自提|self/i.test(c))col.selfRate=i;
+      else if(/就保|employment/i.test(c))col.employment=i;
+    });
+  }
+  var parsed=[],errors=[],notes=[];
+  for(var i=start;i<raw.length;i++){
+    var r=raw[i], lineNo=i+1;
+    var salary=cleanNum(r[col.salary]);
+    if(!isFinite(salary)||salary<=0){errors.push("第 "+lineNo+" 列：月薪無法辨識（「"+String(r[col.salary]||"").trim()+"」），已略過");continue;}
+    var dep=cleanNum(r[col.dependents]); if(!isFinite(dep))dep=0;
+    if(dep>3){notes.push("第 "+lineNo+" 列：眷屬 "+dep+" 人超過上限，以 3 人計算");dep=3;}
+    dep=Math.max(0,Math.round(dep));
+    var self=cleanNum(r[col.selfRate]); if(!isFinite(self))self=0;
+    if(self>0&&self<1){self=self*100;notes.push("第 "+lineNo+" 列：自提率以小數輸入，已換算為 "+self+"%");}
+    if(self<0||self>6){notes.push("第 "+lineNo+" 列：自提率 "+self+"% 超出 0–6%，已調整至範圍內");self=Math.max(0,Math.min(6,self));}
+    parsed.push(newEmp({code:String(r[col.code]||"").trim()||("E"+String(parsed.length+1).padStart(3,"0")),
+      salary:Math.round(salary),dependents:dep,selfRate:self,employment:parseEmployment(r[col.employment])}));
+  }
+  if(!parsed.length){
+    showMsg("匯入失敗，沒有成功讀到任何員工。\n"+errors.join("\n"),"err");return;
+  }
+  var base=(mode==="append")?employees:[];
+  var merged=base.concat(parsed);
+  if(merged.length>MAX_EMP){
+    notes.push("超過單次上限 "+MAX_EMP+" 人，只保留前 "+MAX_EMP+" 人，請分批試算");
+    merged=merged.slice(0,MAX_EMP);
+  }
+  var seen={},dups=[];
+  merged.forEach(function(e){if(e.code){if(seen[e.code])dups.push(e.code);seen[e.code]=1;}});
+  if(dups.length)notes.push("提醒：員工代號重複（"+Array.from(new Set(dups)).join("、")+"），請確認是否為同一人");
+  employees=merged;
+  renderEditor();renderResults();
+  var msg=sourceLabel+"成功：讀入 "+parsed.length+" 人，目前名單共 "+employees.length+" 人。";
+  if(errors.length)msg+="\n"+errors.join("\n");
+  if(notes.length)msg+="\n"+notes.join("\n");
+  showMsg(msg,errors.length?"err":"ok");
+  document.getElementById("resultSection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ===== 匯出 ===== */
+function download(filename,content,type){
+  var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+}
+function csvCell(v){
+  var s=String(v==null?"":v);
+  return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+}
+function exportCSV(){
+  var out=lastResults&&lastResults.rows?lastResults:computeAll();
+  var rows=out.rows.filter(function(r){return r.valid;});
+  if(!rows.length){showMsg("目前沒有可匯出的試算結果，請先輸入員工資料。","err");return;}
+  var total26=sum(out.rows,"total","c26"),total27=sum(out.rows,"total","c27");
+  var lines=[];
+  lines.push(["小雇主 2027 人事成本批次試算報表"].map(csvCell).join(","));
+  lines.push(["調薪情境",out.sc.name].map(csvCell).join(","));
+  lines.push(["公司設定","職災總費率 "+out.st.occPct.toFixed(2)+"%；雇主勞退 "+out.st.pensionPct+"%；墊償基金 "+(out.st.includeFund?"計入":"不計入")].map(csvCell).join(","));
+  lines.push(["提醒","2027 健保暫估，待健保署公告（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）"].map(csvCell).join(","));
+  lines.push(["員工實領定義","月薪 − 勞保普通事故自付 − 就保自付 − 健保自付 − 勞退自提，不含所得稅扣繳"].map(csvCell).join(","));
+  lines.push("");
+  lines.push(["總覽（每月）","2026","2027","差額"].map(csvCell).join(","));
+  [["月薪總額","salary"],["雇主額外負擔","extra"],["總人事成本","total"],["員工實領總額","net"]].forEach(function(it){
+    var a=sum(out.rows,it[1],"c26"),b=sum(out.rows,it[1],"c27");
+    lines.push([it[0],a,b,b-a].map(csvCell).join(","));
+  });
+  lines.push(["每年增加（每月差額×12）","","", (total27-total26)*12].map(csvCell).join(","));
+  lines.push("");
+  var head=["員工代號","2026月薪","2027月薪","健保眷屬","勞退自提率%","參加就保",
+    "2026勞保投保薪資","2027勞保投保薪資","2026健保投保金額","2027健保投保金額(暫估)",
+    "2026勞退月提繳工資","2027勞退月提繳工資",
+    "2026員工勞保+就保自付","2027員工勞保+就保自付","2026員工健保自付","2027員工健保自付",
+    "2026實領","2027實領","實領變化","2026雇主額外負擔","2027雇主額外負擔",
+    "2026總成本","2027總成本","每月增加","警示"];
+  lines.push(head.map(csvCell).join(","));
+  rows.forEach(function(r){
+    var warn=[];
+    if(r.must)warn.push("低於2027最低工資必須調薪");
+    if(r.netDown)warn.push("實領下降");
+    if(r.gradeJump)warn.push("投保級距跳級");
+    lines.push([r.emp.code,r.c26.salary,r.c27.salary,r.emp.dependents,r.emp.selfRate,r.emp.employment?"是":"否",
+      r.c26.laborBase,r.c27.laborBase,r.c26.healthBase,r.c27.healthBase,r.c26.pensionBase,r.c27.pensionBase,
+      r.c26.eLabor+r.c26.eEmp,r.c27.eLabor+r.c27.eEmp,r.c26.eHealth,r.c27.eHealth,
+      r.c26.net,r.c27.net,r.c27.net-r.c26.net,r.c26.extra,r.c27.extra,
+      r.c26.total,r.c27.total,r.c27.total-r.c26.total,warn.join("；")].map(csvCell).join(","));
+  });
+  download("2027人事成本試算報表.csv","\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  showMsg("已匯出 CSV 報表（含總覽與 "+rows.length+" 位員工明細）。","ok");
+}
+function reportHTML(standalone){
+  var out=lastResults&&lastResults.rows?lastResults:computeAll();
+  var rows=out.rows.filter(function(r){return r.valid;});
+  var total26=sum(out.rows,"total","c26"),total27=sum(out.rows,"total","c27");
+  var body="<h1>小雇主 2027 人事成本批次試算報表</h1>"
+    +"<p>情境："+esc(out.sc.name)+"｜職災 "+out.st.occPct.toFixed(2)+"%、雇主勞退 "+out.st.pensionPct+"%"+(out.st.includeFund?"、含墊償基金":"、不含墊償基金")+"</p>"
+    +"<p><b>2027 健保暫估，待健保署公告</b>（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）。員工實領不含所得稅扣繳。</p>"
+    +"<p>員工人數 "+rows.length+" 人；必須調薪 "+rows.filter(function(r){return r.must;}).length+" 人；每月總成本 "+fmt(total26)+" → "+fmt(total27)+" 元，每月增加 "+fmtSigned(total27-total26)+" 元，每年增加 "+fmtSigned((total27-total26)*12)+" 元。</p>"
+    +"<table class='report-table'><colgroup><col style='width:10%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'></colgroup><thead><tr><th>代號</th><th>2026月薪</th><th>2027月薪</th><th>2026總成本</th><th>2027總成本</th><th>每月增加</th><th>實領變化</th></tr></thead><tbody>"
+    +rows.map(function(r){
+      return "<tr><td>"+esc(r.emp.code)+"</td><td class='num'>"+fmt(r.c26.salary)+"</td><td class='num'>"+fmt(r.c27.salary)+"</td><td class='num'>"+fmt(r.c26.total)+"</td><td class='num'>"+fmt(r.c27.total)+"</td><td class='num'>"+fmtSigned(r.c27.total-r.c26.total)+"</td><td class='num'>"+fmtSigned(r.c27.net-r.c26.net)+"</td></tr>";
+    }).join("")
+    +"</tbody></table><p>實際金額以勞動部、勞保局與健保署公告及繳款單為準。</p>";
+  if(!standalone)return body;
+  return "<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>2027 人事成本試算報表</title>"
+    +"<style>body{font-family:'Noto Sans TC',system-ui,sans-serif;margin:32px;color:#14211d}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ccc;padding:7px 8px;text-align:right}th:first-child,td:first-child{text-align:left}.num{font-variant-numeric:tabular-nums}@media print{body{margin:12mm}}</style></head><body>"
+    +body+"<script>/* 開啟後以瀏覽器列印儲存為 PDF */<\/script><script src="assets/site-config.js"></script>
+<script src="assets/ads.js"></script>
+</body></html>";
+}
+
+/* ===== 事件綁定 ===== */
+$("sampleBtn").addEventListener("click",loadSample);
+$("heroSampleBtn").addEventListener("click",function(){loadSample();document.getElementById("resultSection").scrollIntoView({behavior:"smooth"});});
+$("addBtn").addEventListener("click",function(){
+  if(employees.length>=MAX_EMP){showMsg("已達單次上限 "+MAX_EMP+" 人，請分批試算。","err");return;}
+  var n=employees.length+1,code;
+  do{code="E"+String(n).padStart(3,"0");n++;}while(employees.some(function(e){return e.code===code;}));
+  employees.push(newEmp({code:code,salary:30900}));
+  renderEditor();renderResults();
+  var rows=document.querySelectorAll(".emp-row");
+  var last=rows[rows.length-1];
+  if(last){last.scrollIntoView({behavior:"smooth",block:"center"});var inp=last.querySelector('[data-f="salary"]');if(inp)inp.focus();}
+});
+$("clearBtn").addEventListener("click",function(){
+  employees=[];renderEditor();renderResults();
+  showMsg("已清空名單。可以新增員工、貼上表格、上傳 CSV，或重新載入範例。","ok");
+});
+$("templateBtn").addEventListener("click",function(){
+  download("員工名單範本.csv","\uFEFF員工代號,2026年月薪,健保眷屬人數,勞退自提率,參加就業保險\r\nA001,29500,0,0,是\r\nA002,40000,1,6,是\r\nA003,65000,0,0,是\r\n","text/csv;charset=utf-8");
+});
+$("pasteReplaceBtn").addEventListener("click",function(){importText($("pasteText").value,"replace","貼上匯入");});
+$("pasteAppendBtn").addEventListener("click",function(){importText($("pasteText").value,"append","貼上匯入");});
+$("fileInput").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){importText(String(reader.result||""),"replace","CSV 上傳");e.target.value="";};
+  reader.onerror=function(){showMsg("檔案讀取失敗，請確認是 CSV 文字檔後再試一次。","err");};
+  reader.readAsText(file,"utf-8");
+});
+["occRate","pensionRate","includeFund","fixedAmount","percentAmount"].forEach(function(id){
+  $(id).addEventListener("input",renderResults);
+  $(id).addEventListener("change",renderResults);
+});
+document.querySelectorAll('input[name="scenario"]').forEach(function(r){
+  r.addEventListener("change",renderResults);
+});
+$("filterSelect").addEventListener("change",function(){renderDetail(lastResults.rows||[]);});
+$("exportCsvBtn").addEventListener("click",exportCSV);
+$("printBtn").addEventListener("click",function(){
+  var out=lastResults&&lastResults.rows?lastResults:computeAll();
+  if(!out.rows.some(function(r){return r.valid;})){showMsg("目前沒有可列印的試算結果，請先輸入員工資料。","err");return;}
+  $("reportMeta").textContent="目前情境："+out.sc.name+"。2027 健保暫估，待健保署公告。";
+  $("reportContent").innerHTML=reportHTML(false);
+  $("reportModal").classList.add("open");
+});
+$("closeReportBtn").addEventListener("click",function(){$("reportModal").classList.remove("open");});
+$("reportModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+$("downloadReportBtn").addEventListener("click",function(){
+  download("2027人事成本試算-列印版報表.html",reportHTML(true),"text/html;charset=utf-8");
+});
+
+/* 首次載入範例，讓使用者立即看到結果 */
+employees=SAMPLE.map(function(d){return newEmp(d);});
+renderEditor();
+renderResults();
+</script>
+</body>
+</html>

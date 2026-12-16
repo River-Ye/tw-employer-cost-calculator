@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://river-ye.github.io/tw-employer-cost-calculator/sitemap.xml
