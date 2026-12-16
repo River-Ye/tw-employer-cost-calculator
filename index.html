@@ -243,7 +243,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
           <div class="hint">法定最低 6%，可往上調整；低於 6% 會自動以 6% 計算。</div>
         </div>
         <div class="switch-row">
-          <div><b>計入積欠工資墊償基金</b><span>雇主負擔，勞保投保薪資 × 0.025%</span></div>
+          <div><b>計入積欠工資墊償基金</b><span>雇主負擔，全公司勞保投保薪資合計 × 0.025%</span></div>
           <label class="switch"><input type="checkbox" id="includeFund" checked aria-label="計入積欠工資墊償基金"><i></i></label>
         </div>
       </div>
@@ -346,7 +346,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
           <p><b>先對級距，再乘費率。</b>保費不是用實際月薪直接乘，而是先依各制度分級表找到投保薪資／投保金額／月提繳工資，再計算。</p>
           <p>勞保普通事故：員工 <span class="num">round(投保薪資 × 費率 × 20%)</span>、雇主 <span class="num">round(投保薪資 × 費率 × 70%)</span>；就保同理以 1% 分別計算，<b>普通事故與就保各自四捨五入到元再加總</b>。</p>
           <p>健保員工：<span class="num">round(投保金額 × 5.17% × 30%) × (1＋眷屬人數)</span>，眷屬最多計 3 口；雇主：<span class="num">round(投保金額 × 5.17% × 60% × 1.56)</span>。</p>
-          <p>職災：<span class="num">round(職災投保薪資 × 公司總費率)</span>，雇主全額；勞退：<span class="num">round(月提繳工資 × 提繳率)</span>；墊償基金：<span class="num">round(勞保投保薪資 × 0.025%)</span>。</p>
+          <p>職災：<span class="num">round(職災投保薪資 × 公司總費率)</span>，雇主全額；勞退：<span class="num">round(月提繳工資 × 提繳率)</span>；墊償基金：<span class="num">round(全公司勞保投保薪資合計 × 0.025%)</span>（<a href="https://www.bli.gov.tw/0110182.html">勞保局說明</a>）。員工明細僅分攤公司總額，較大的小數餘額優先補 1 元；同額按名單順序。</p>
           <p>總人事成本 ＝ 月薪 ＋ 雇主額外負擔（勞保＋就保＋職災＋健保＋勞退雇主提繳＋墊償基金）。</p>
         </div>
         <h3 style="margin-top:18px">年度參數</h3>
@@ -374,7 +374,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
 
     <div class="golden">
       <h3>黃金案例核對（範例 A001、A002）</h3>
-      <p class="note" style="margin-top:0">在預設設定（職災 0.20%、雇主勞退 6%、墊償基金計入）、員工自提 0%、眷屬 0 人、參加就保，且選「A．法定最低調整」時，範例前兩位員工應算出下表金額，可直接對照上方明細。</p>
+      <p class="note" style="margin-top:0">在預設設定（職災 0.20%、雇主勞退 6%、墊償基金計入）、員工自提 0%、眷屬 0 人、參加就保，且選「A．法定最低調整」時，以完整六筆範例計算時，前兩位員工應得下表金額（墊償基金分攤會隨名單而變）。</p>
       <div style="overflow-x:auto">
       <table aria-label="黃金測試案例">
         <thead><tr><th>案例</th><th>2026 總成本</th><th>2026 實領</th><th>2027 總成本</th><th>2027 實領</th></tr></thead>
@@ -448,7 +448,7 @@ var PARAMS={
     /* 2027 勞退：第 26 級上限 30,300 改為 30,900，其餘不變 */
     pension:replaceGrade(PENSION_2026,30300,30900)}
 };
-var FUND_RATE=0.00025, MAX_EMP=500;
+var MAX_EMP=500;
 var SAMPLE=[
   {code:"A001",salary:29500,dependents:0,selfRate:0,employment:true},
   {code:"A002",salary:40000,dependents:0,selfRate:0,employment:true},
@@ -494,11 +494,10 @@ function calc(year,salary,emp,st){
   var rOcc=Math.round(occBase*st.occRate);
   var rHealth=Math.round(healthBase*p.healthRate*0.60*(1+p.avgDependents));
   var rPension=Math.round(pensionBase*st.pensionRate);
-  var rFund=st.includeFund?Math.round(laborBase*FUND_RATE):0;
-  var extra=rLabor+rEmp+rOcc+rHealth+rPension+rFund;
+  var extra=rLabor+rEmp+rOcc+rHealth+rPension;
   return {salary:salary,laborBase:laborBase,occBase:occBase,healthBase:healthBase,pensionBase:pensionBase,
     eLabor:eLabor,eEmp:eEmp,eHealth:eHealth,ePension:ePension,
-    rLabor:rLabor,rEmp:rEmp,rOcc:rOcc,rHealth:rHealth,rPension:rPension,rFund:rFund,
+    rLabor:rLabor,rEmp:rEmp,rOcc:rOcc,rHealth:rHealth,rPension:rPension,rFund:0,
     extra:extra,total:salary+extra,net:salary-eLabor-eEmp-eHealth-ePension};
 }
 function salary2027(emp,net2026,st,sc){
@@ -511,6 +510,24 @@ function salary2027(emp,net2026,st,sc){
     if(calc(2027,cand,emp,st).net>=net2026)return cand;
   }
   return start+30000;
+}
+// 0.025% = 1/4000；先計公司總額，再按各人未取整的餘數分攤。
+function allocateFund(rows,key){
+  var div=4000, base=0, assigned=0;
+  var shares=rows.filter(function(r){return r.valid;}).map(function(r,i){
+    var c=r[key], floor=Math.floor(c.laborBase/div);
+    base+=c.laborBase;
+    assigned+=floor;
+    return {c:c,floor:floor,remainder:c.laborBase%div,index:i};
+  });
+  var extras=Math.round(base/div)-assigned;
+  shares.sort(function(a,b){return b.remainder-a.remainder||a.index-b.index;});
+  shares.forEach(function(s,i){
+    var fund=s.floor+(i<extras?1:0);
+    s.c.rFund=fund;
+    s.c.extra+=fund;
+    s.c.total+=fund;
+  });
 }
 function computeAll(){
   var st=settings(), sc=scenario(), rows=[];
@@ -526,6 +543,7 @@ function computeAll(){
     rows.push({emp:emp,valid:true,c26:c26,c27:c27,must:must,netDown:netDown,gradeJump:gradeJump,
       warn:must||netDown||gradeJump});
   });
+  if(st.includeFund){allocateFund(rows,"c26");allocateFund(rows,"c27");}
   return {st:st,sc:sc,rows:rows};
 }
 
@@ -649,7 +667,7 @@ function breakdown(r){
   html+="<tr><td>雇主職災</td><td class='num'>"+fmt(r.c26.rOcc)+"</td><td class='num'>"+fmt(r.c27.rOcc)+"</td></tr>";
   html+="<tr><td>雇主健保</td><td class='num'>"+fmt(r.c26.rHealth)+"</td><td class='num'>"+fmt(r.c27.rHealth)+"</td></tr>";
   html+="<tr><td>雇主勞退提繳</td><td class='num'>"+fmt(r.c26.rPension)+"</td><td class='num'>"+fmt(r.c27.rPension)+"</td></tr>";
-  html+="<tr><td>墊償基金</td><td class='num'>"+fmt(r.c26.rFund)+"</td><td class='num'>"+fmt(r.c27.rFund)+"</td></tr>";
+  html+="<tr><td>墊償基金（公司總額分攤）</td><td class='num'>"+fmt(r.c26.rFund)+"</td><td class='num'>"+fmt(r.c27.rFund)+"</td></tr>";
   html+="<tr><td>雇主額外負擔</td><td class='num'>"+fmt(r.c26.extra)+"</td><td class='num'>"+fmt(r.c27.extra)+"</td></tr>";
   html+="<tr><td><b>總人事成本</b></td><td class='num'><b>"+fmt(r.c26.total)+"</b></td><td class='num'><b>"+fmt(r.c27.total)+"</b></td></tr>";
   return html+"</tbody></table>";
