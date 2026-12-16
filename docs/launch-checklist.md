@@ -4,7 +4,7 @@
 
 - [ ] Repository 設為 Public（GitHub Pages 免費方案需要公開 repo，或使用付費方案）。
 - [ ] Settings → Pages → Source 選擇「Deploy from a branch」，Branch 選 `main`、資料夾選 `/ (root)`。
-- [ ] 等待部署完成，開啟 https://river-ye.github.io/tw-employer-cost-calculator/ 確認工具與文章可正常使用。
+- [ ] 等待部署完成，開啟 https://payroll.riverye.com/ 確認工具與文章可正常使用。
 - [ ] 之後建議綁自有網域（例如 calc.riverye.com），對 SEO 與 AdSense 審核都比較有利；綁定後記得更新所有 canonical、sitemap 與 robots.txt 的網址。
 
 ## Google Search Console（讓 Google 搜尋得到）

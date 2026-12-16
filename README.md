@@ -2,7 +2,7 @@
 
 免費工具網站，協助台灣小雇主、店長與會計人員批次試算 2027 年最低工資調漲與勞保費率調整後的人事成本。
 
-- 網站：https://river-ye.github.io/tw-employer-cost-calculator/
+- 網站：https://payroll.riverye.com/
 - 所有試算在瀏覽器完成，員工資料不上傳。
 - 參數取自勞動部、勞工保險局、中央健康保險署官方公告；未公告參數標示暫估。
 
