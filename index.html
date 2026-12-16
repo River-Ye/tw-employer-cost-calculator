@@ -285,7 +285,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
       <div class="field">
         <label for="pasteText">貼上 Excel／Google Sheets 表格，或 CSV 文字</label>
         <textarea id="pasteText" placeholder="員工代號	2026年月薪	健保眷屬人數	勞退自提率	參加就業保險&#10;A001	29500	0	0	是&#10;A002	40000	1	6	是"></textarea>
-        <div class="hint">欄位順序：代號、2026 年月薪、健保眷屬（0–3）、勞退自提率（0–6，填 6 代表 6%）、參加就保（是／否）。有標題列也可以，系統會自動辨識。</div>
+        <div class="hint">欄位順序：代號、2026 年月薪、健保眷屬（0–3）、勞退自提率（0–6%，例如 0.5% 或 6；未加 % 的 0.005 會換算為 0.5%）、參加就保（是／否）。有標題列也可以，系統會自動辨識。</div>
         <div class="toolbar" style="margin-top:10px;margin-bottom:0">
           <button class="btn primary small" id="pasteReplaceBtn" type="button">匯入並取代目前名單</button>
           <button class="btn small" id="pasteAppendBtn" type="button">加入目前名單</button>
@@ -745,8 +745,9 @@ function importText(text,mode,sourceLabel){
     var dep=cleanNum(r[col.dependents]); if(!isFinite(dep))dep=0;
     if(dep>3){notes.push("第 "+lineNo+" 列：眷屬 "+dep+" 人超過上限，以 3 人計算");dep=3;}
     dep=Math.max(0,Math.round(dep));
-    var self=cleanNum(r[col.selfRate]); if(!isFinite(self))self=0;
-    if(self>0&&self<1){self=self*100;notes.push("第 "+lineNo+" 列：自提率以小數輸入，已換算為 "+self+"%");}
+    var selfInput=String(r[col.selfRate]||"").trim().replace(/％$/,"%");
+    var self=cleanNum(selfInput); if(!isFinite(self))self=0;
+    if(!/%$/.test(selfInput)&&self>0&&self<1){self=self*100;notes.push("第 "+lineNo+" 列：自提率以小數輸入，已換算為 "+self+"%");}
     if(self<0||self>6){notes.push("第 "+lineNo+" 列：自提率 "+self+"% 超出 0–6%，已調整至範圍內");self=Math.max(0,Math.min(6,self));}
     parsed.push(newEmp({code:String(r[col.code]||"").trim()||("E"+String(parsed.length+1).padStart(3,"0")),
       salary:Math.round(salary),dependents:dep,selfRate:self,employment:parseEmployment(r[col.employment])}));
