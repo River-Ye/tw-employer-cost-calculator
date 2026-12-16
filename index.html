@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>小雇主 2027 人事成本批次試算｜最低工資調漲後每月多花多少</title>
+<meta name="google-site-verification" content="cYQ344QcCnoZpaOXJP-FEBz6PaxUOIpvARG08boeWM0" />
+<meta name="google-adsense-account" content="ca-pub-4799252410303973">
 <meta name="description" content="免費批次試算 2027 年最低工資調漲與勞保費率 13% 後，小公司每月與每年人事成本增加多少。貼上員工名單或上傳 CSV，一次算完整間公司，資料只在瀏覽器計算、不上傳。">
 <link rel="canonical" href="https://river-ye.github.io/tw-employer-cost-calculator/">
 <meta property="og:type" content="website">
@@ -832,9 +834,7 @@ function reportHTML(standalone){
   if(!standalone)return body;
   return "<!doctype html><html lang='zh-Hant'><head><meta charset='utf-8'><title>2027 人事成本試算報表</title>"
     +"<style>body{font-family:'Noto Sans TC',system-ui,sans-serif;margin:32px;color:#14211d}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #ccc;padding:7px 8px;text-align:right}th:first-child,td:first-child{text-align:left}.num{font-variant-numeric:tabular-nums}@media print{body{margin:12mm}}</style></head><body>"
-    +body+"<script>/* 開啟後以瀏覽器列印儲存為 PDF */<\/script><script src="assets/site-config.js"></script>
-<script src="assets/ads.js"></script>
-</body></html>";
+    +body+"<script>/* 開啟後以瀏覽器列印儲存為 PDF */<\/script></body></html>";
 }
 
 /* ===== 事件綁定 ===== */
@@ -894,5 +894,7 @@ employees=SAMPLE.map(function(d){return newEmp(d);});
 renderEditor();
 renderResults();
 </script>
+<script src="assets/site-config.js"></script>
+<script src="assets/ads.js"></script>
 </body>
 </html>
