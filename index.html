@@ -338,21 +338,21 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
   </section>
 
   <section class="card">
-    <div class="sec-head"><h2>計算方式、參數來源與適用範圍</h2><p>參數查核日期：2026-12-16</p></div>
+    <div class="sec-head"><h2>計算方式、參數來源與適用範圍</h2><p>參數查核日期：2026-12-16；就保分級：2026-12-30</p></div>
     <div class="info-grid">
       <div>
         <h3>怎麼算</h3>
         <div class="formula">
           <p><b>先對級距，再乘費率。</b>保費不是用實際月薪直接乘，而是先依各制度分級表找到投保薪資／投保金額／月提繳工資，再計算。</p>
-          <p>勞保普通事故：員工 <span class="num">round(投保薪資 × 費率 × 20%)</span>、雇主 <span class="num">round(投保薪資 × 費率 × 70%)</span>；就保同理以 1% 分別計算，<b>普通事故與就保各自四捨五入到元再加總</b>。</p>
+          <p>勞保普通事故：員工 <span class="num">round(投保薪資 × 費率 × 20%)</span>、雇主 <span class="num">round(投保薪資 × 費率 × 70%)</span>；就保以各年度就保投保薪資 × 1% 分別計算，<b>普通事故與就保各自四捨五入到元再加總</b>。</p>
           <p>健保員工：<span class="num">round(投保金額 × 5.17% × 30%) × (1＋眷屬人數)</span>，眷屬最多計 3 口；雇主：<span class="num">round(投保金額 × 5.17% × 60% × 1.56)</span>。</p>
           <p>職災：<span class="num">round(職災投保薪資 × 公司總費率)</span>，雇主全額；勞退：<span class="num">round(月提繳工資 × 提繳率)</span>；墊償基金：<span class="num">round(全公司勞保投保薪資合計 × 0.025%)</span>（<a href="https://www.bli.gov.tw/0110182.html">勞保局說明</a>）。員工明細僅分攤公司總額，較大的小數餘額優先補 1 元；同額按名單順序。</p>
           <p>總人事成本 ＝ 月薪 ＋ 雇主額外負擔（勞保＋就保＋職災＋健保＋勞退雇主提繳＋墊償基金）。</p>
         </div>
         <h3 style="margin-top:18px">年度參數</h3>
         <ul class="tight">
-          <li><b>2026 年：</b>最低工資月薪 29,500 元；勞保普通事故 11.5%＋就保 1%（合計 12.5%）；勞保全職級距 29,500、30,300、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。</li>
-          <li><b>2027 年：</b>最低工資月薪 30,900 元（時薪 205 元）；勞保普通事故 12%＋就保 1%（合計 13%）；勞保全職級距 30,900、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。</li>
+          <li><b>2026 年：</b>最低工資月薪 29,500 元；勞保普通事故 11.5%＋就保 1%（合計 12.5%）；勞保與就保全職級距 29,500、30,300、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。</li>
+          <li><b>2027 年：</b>最低工資月薪 30,900 元（時薪 205 元）；勞保普通事故 12%＋就保 1%（合計 13%）；勞保全職級距 30,900、31,800、33,300、34,800、36,300、38,200、40,100、42,000、43,900、45,800 元。就保全職級距在上述級距外增加 48,200、50,600 元；月薪 45,801–48,200 元以 48,200 元計，48,201 元以上以 50,600 元計。普通勞保與就保須分開依各自級距計算。</li>
           <li>職災投保薪資上限 72,800 元；健保投保金額上限 313,000 元（2026 年 58 級完整分級表）；勞退月提繳工資上限 150,000 元（62 級，2027 年第 26 級上限由 30,300 元改為 30,900 元）。</li>
           <li><b>2027 健保暫估，待健保署公告</b>：暫用費率 5.17%、平均眷口數 0.56 人，最低投保金額以 30,900 元處理。</li>
         </ul>
@@ -393,7 +393,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:22px 10px 0}
       <thead><tr><th>參數</th><th>來源機關與文件</th><th>狀態</th></tr></thead>
       <tbody>
         <tr><td>最低工資 29,500 → 30,900 元</td><td>勞動部〈<a href="https://www.mol.gov.tw/1607/28162/28166/28180/99861/28184/29016" target="_blank" rel="noopener">歷年最低工資／基本工資調整</a>〉（2026-10-16 發布，2027-01-01 實施）</td><td>正式</td></tr>
-        <tr><td>勞保、職災分級表與費率 13%</td><td>勞動部勞工保險局〈<a href="https://www.bli.gov.tw/0110350.html" target="_blank" rel="noopener">因應投保薪資（月提繳）分級表修正，勞保局主動辦理逕調作業</a>〉、〈<a href="https://www.bli.gov.tw/Files/26684" target="_blank" rel="noopener">勞工保險投保薪資分級表（116 年 1 月 1 日起適用）</a>〉、〈<a href="https://www.bli.gov.tw/Files/26671" target="_blank" rel="noopener">普通事故＋就保分擔金額表</a>〉</td><td>正式</td></tr>
+        <tr><td>勞保、職災分級表與普通勞保費率</td><td>勞動部勞工保險局〈<a href="https://www.bli.gov.tw/0110350.html" target="_blank" rel="noopener">因應投保薪資（月提繳）分級表修正，勞保局主動辦理逕調作業</a>〉、〈<a href="https://www.bli.gov.tw/Files/26684" target="_blank" rel="noopener">勞工保險投保薪資分級表（116 年 1 月 1 日起適用）</a>〉</td><td>正式</td></tr>
+        <tr><td>就業保險分級表及費率 1%</td><td>勞動部〈<a href="https://www.bli.gov.tw/Files/26857" target="_blank" rel="noopener">就業保險投保薪資分級表</a>〉（2026-12-30 勞動保1字第1150102990號令訂定，2027-01-01 施行）、勞保局〈<a href="https://www.bli.gov.tw/0006443.html" target="_blank" rel="noopener">月投保薪資及保險費</a>〉</td><td>正式</td></tr>
         <tr><td>勞退月提繳分級表（62 級）</td><td>勞動部勞工保險局公告：2027 年第 26 級上限由 30,300 元修正為 30,900 元，其餘級距不變（見上方勞保局公告）</td><td>正式</td></tr>
         <tr><td>健保分級表（2026 年 58 級）與負擔金額</td><td>衛生福利部中央健康保險署〈<a href="https://www.nhi.gov.tw/ch/cp-19421-f9533-2569-1.html" target="_blank" rel="noopener">投保金額分級表（115.01.01 生效）</a>〉、〈<a href="https://www.nhi.gov.tw/ch/cp-19418-9eefb-2576-1.html" target="_blank" rel="noopener">保險費負擔金額表（三）</a>〉</td><td>2026 正式；<b>2027 暫估</b></td></tr>
       </tbody>
@@ -437,11 +438,14 @@ function replaceGrade(list,from,to){return list.map(function(v){return v===from?
 var PARAMS={
   2026:{minWage:29500,laborRate:0.115,empRate:0.01,
     labor:[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],
+    employment:[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800],
     occ:[29500,30300,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800],
     health:HEALTH_2026,healthRate:0.0517,avgDependents:0.56,
     pension:PENSION_2026},
   2027:{minWage:30900,laborRate:0.12,empRate:0.01,
     labor:[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800],
+    /* 116 年就業保險獨立分級表：勞動保1字第1150102990號令，2027-01-01 施行 */
+    employment:[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600],
     occ:[30900,31800,33300,34800,36300,38200,40100,42000,43900,45800,48200,50600,53000,55400,57800,60800,63800,66800,69800,72800],
     /* 2027 健保暫估：最低級距 30,900，其餘沿用 2026 分級表並刪除 30,300 級 */
     health:[30900].concat(HEALTH_2026.slice(2)),healthRate:0.0517,avgDependents:0.56,
@@ -481,21 +485,21 @@ function scenario(){
 }
 function calc(year,salary,emp,st){
   var p=PARAMS[year];
-  var laborBase=gradeOf(p.labor,salary), occBase=gradeOf(p.occ,salary),
+  var laborBase=gradeOf(p.labor,salary), empBase=emp.employment?gradeOf(p.employment,salary):0, occBase=gradeOf(p.occ,salary),
       healthBase=gradeOf(p.health,salary), pensionBase=gradeOf(p.pension,salary);
   var dep=Math.max(0,Math.min(3,Math.round(emp.dependents||0)));
   var selfRate=Math.max(0,Math.min(6,emp.selfRate||0))/100;
   var eLabor=Math.round(laborBase*p.laborRate*0.20);
-  var eEmp=emp.employment?Math.round(laborBase*p.empRate*0.20):0;
+  var eEmp=emp.employment?Math.round(empBase*p.empRate*0.20):0;
   var eHealth=Math.round(healthBase*p.healthRate*0.30)*(1+dep);
   var ePension=Math.round(pensionBase*selfRate);
   var rLabor=Math.round(laborBase*p.laborRate*0.70);
-  var rEmp=emp.employment?Math.round(laborBase*p.empRate*0.70):0;
+  var rEmp=emp.employment?Math.round(empBase*p.empRate*0.70):0;
   var rOcc=Math.round(occBase*st.occRate);
   var rHealth=Math.round(healthBase*p.healthRate*0.60*(1+p.avgDependents));
   var rPension=Math.round(pensionBase*st.pensionRate);
   var extra=rLabor+rEmp+rOcc+rHealth+rPension;
-  return {salary:salary,laborBase:laborBase,occBase:occBase,healthBase:healthBase,pensionBase:pensionBase,
+  return {salary:salary,laborBase:laborBase,empBase:empBase,occBase:occBase,healthBase:healthBase,pensionBase:pensionBase,
     eLabor:eLabor,eEmp:eEmp,eHealth:eHealth,ePension:ePension,
     rLabor:rLabor,rEmp:rEmp,rOcc:rOcc,rHealth:rHealth,rPension:rPension,rFund:0,
     extra:extra,total:salary+extra,net:salary-eLabor-eEmp-eHealth-ePension};
@@ -539,7 +543,7 @@ function computeAll(){
     var c27=calc(2027,s27,emp,st);
     var must=emp.salary<PARAMS[2027].minWage;
     var netDown=c27.net<c26.net;
-    var gradeJump=(c27.laborBase!==c26.laborBase)||(c27.healthBase!==c26.healthBase)||(c27.pensionBase!==c26.pensionBase);
+    var gradeJump=(c27.laborBase!==c26.laborBase)||(c27.empBase!==c26.empBase)||(c27.healthBase!==c26.healthBase)||(c27.pensionBase!==c26.pensionBase);
     rows.push({emp:emp,valid:true,c26:c26,c27:c27,must:must,netDown:netDown,gradeJump:gradeJump,
       warn:must||netDown||gradeJump});
   });
@@ -654,7 +658,7 @@ function badges(r){
 }
 function breakdown(r){
   var rows=[
-    ["月薪","salary"],["勞保投保薪資","laborBase"],["職災投保薪資","occBase"],
+    ["月薪","salary"],["勞保投保薪資","laborBase"],["就保投保薪資（未參加為 0）","empBase"],["職災投保薪資","occBase"],
     ["健保投保金額","healthBase"],["勞退月提繳工資","pensionBase"]
   ];
   var html="<table><thead><tr><th>項目</th><th>2026</th><th>2027</th></tr></thead><tbody>";
@@ -812,7 +816,7 @@ function exportCSV(){
   lines.push(["小雇主 2027 人事成本批次試算報表"].map(csvCell).join(","));
   lines.push(["調薪情境",out.sc.name].map(csvCell).join(","));
   lines.push(["公司設定","職災總費率 "+out.st.occPct.toFixed(2)+"%；雇主勞退 "+out.st.pensionPct+"%；墊償基金 "+(out.st.includeFund?"計入":"不計入")].map(csvCell).join(","));
-  lines.push(["提醒","2027 健保暫估，待健保署公告（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）"].map(csvCell).join(","));
+  lines.push(["提醒","2027 健保暫估，待健保署公告（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）；2027 就保按獨立級距計算，上限 50,600 元（普通勞保仍為 45,800 元）"].map(csvCell).join(","));
   lines.push(["員工實領定義","月薪 − 勞保普通事故自付 − 就保自付 − 健保自付 − 勞退自提，不含所得稅扣繳"].map(csvCell).join(","));
   lines.push("");
   lines.push(["總覽（每月）","2026","2027","差額"].map(csvCell).join(","));
@@ -849,7 +853,7 @@ function reportHTML(standalone){
   var total26=sum(out.rows,"total","c26"),total27=sum(out.rows,"total","c27");
   var body="<h1>小雇主 2027 人事成本批次試算報表</h1>"
     +"<p>情境："+esc(out.sc.name)+"｜職災 "+out.st.occPct.toFixed(2)+"%、雇主勞退 "+out.st.pensionPct+"%"+(out.st.includeFund?"、含墊償基金":"、不含墊償基金")+"</p>"
-    +"<p><b>2027 健保暫估，待健保署公告</b>（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）。員工實領不含所得稅扣繳。</p>"
+    +"<p><b>2027 健保暫估，待健保署公告</b>（暫用費率 5.17%、平均眷口數 0.56、最低投保金額 30,900 元）。員工實領不含所得稅扣繳。2027 就保按獨立級距計算，上限 50,600 元（普通勞保仍為 45,800 元）。</p>"
     +"<p>員工人數 "+rows.length+" 人；必須調薪 "+rows.filter(function(r){return r.must;}).length+" 人；每月總成本 "+fmt(total26)+" → "+fmt(total27)+" 元，每月增加 "+fmtSigned(total27-total26)+" 元，每年增加 "+fmtSigned((total27-total26)*12)+" 元。</p>"
     +"<table class='report-table'><colgroup><col style='width:10%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'><col style='width:15%'></colgroup><thead><tr><th>代號</th><th>2026月薪</th><th>2027月薪</th><th>2026總成本</th><th>2027總成本</th><th>每月增加</th><th>實領變化</th></tr></thead><tbody>"
     +rows.map(function(r){

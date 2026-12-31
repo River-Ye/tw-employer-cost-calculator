@@ -31,6 +31,7 @@ python3 -m http.server 8000
 2. 2027 年健保分級表正式公告後，立即更新計算參數並移除「暫估」標示。
 3. 每年最低工資與費率公告後，新增該年度參數與文章，不要覆蓋舊年度說明。
 4. 計算邏輯修改後，用 README 下方的黃金案例驗證。
+5. 就保級距與報表回歸測試（Node.js 18+）：`node --test tests/employment-insurance.test.cjs`。
 
 ## 黃金測試案例
 
